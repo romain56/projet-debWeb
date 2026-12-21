@@ -319,6 +319,11 @@ tbody tr:nth-child(even) {
 footer strong{
   color: var(--purple);
 }
+#logo_tmdb {
+  filter: brightness(0%);
+  width : 2rem;
+  height: 2rem;
+}
 
 @media (min-width: 768px) {
  
