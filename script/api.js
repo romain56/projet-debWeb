@@ -1,23 +1,25 @@
-const cleApi = "a7abb796760315ca027f3cac51d2ee1b";
-const jetonBearer = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhN2FiYjc5Njc2MDMxNWNhMDI3ZjNjYWM1MWQyZWUxYiIsIm5iZiI6MTc5NTc4NzQ4OS44NDgsInN1YiI6IjZiMDk4YWUxZDU5YzYwZjFkMTc1ODhhOCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.Ci1-Sc8-5Zjh_61m5LwpvhtmBJsvGt8srJdHRT7vwU8";
+const cle_api = "a7abb796760315ca027f3cac51d2ee1b";
+const jt_bearer = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhN2FiYjc5Njc2MDMxNWNhMDI3ZjNjYWM1MWQyZWUxYiIsIm5iZiI6MTc5NTc4NzQ4OS44NDgsInN1YiI6IjZiMDk4YWUxZDU5YzYwZjFkMTc1ODhhOCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.Ci1-Sc8-5Zjh_61m5LwpvhtmBJsvGt8srJdHRT7vwU8";
 
-const baseApiTmdb = "https://api.themoviedb.org/3";
-const baseImageTmdb = "https://image.tmdb.org/t/p/";
-const baseSiteTmdb = "https://www.themoviedb.org/movie/";
+const base_api_tmdb = "https://api.themoviedb.org/3";
+const base_image_tmdb = "https://image.tmdb.org/t/p/";
+const base_site_tmdb = "https://www.themoviedb.org/movie/";
 
-function getRequeteTmdb(chemin, parametresPlus = {}) {
+const nb_pages_max = 5;
+
+function get_requete_tmdb(chemin, param_plus = {}) {
     //change langue par fr par défault dans un objet param
-    const parametres = new URLSearchParams({ language: "fr-FR", ...parametresPlus });
+    const parametres = new URLSearchParams({ language: "fr-FR", ...param_plus });
     const options = {};
 
-    if (jetonBearer) {
-        options.headers = { Authorization: `Bearer ${jetonBearer}` };
+    if (jt_bearer) {
+        options.headers = { Authorization: `Bearer ${jt_bearer}` };
     } else {
-        parametres.set("api_key", cleApi);
+        parametres.set("api_key", cle_api);
     }
 
     //fetch retourne une promesse
-    return fetch(`${baseApiTmdb}${chemin}?${parametres}`, options)
+    return fetch(`${base_api_tmdb}${chemin}?${parametres}`, options)
         .then(response => {
             if (!response.ok) {
                 throw new Error(`Erreur TMDB : ${response.status}`);
@@ -26,22 +28,15 @@ function getRequeteTmdb(chemin, parametresPlus = {}) {
         });
 }
 
-function getUrlImage(cheminImage, taille = "w342") {
-    return cheminImage ? `${baseImageTmdb}${taille}${cheminImage}` : null;
+function get_url_image(chemin_image, taille = "w342") {
+    return chemin_image ? `${base_image_tmdb}${taille}${chemin_image}` : null;
 }
 
-// su budget charge pas
-function getStatutFilm(budget) {
-    if (budget == 0) {
-        return "inconnu";
-    } return budget;
-}
-
-function getFicheFilm(idFilm) {
+function get_fiche_film(idFilm) {
     //avoir réalisateur
-    const parametresDetails = { append_to_response: "credits" };
+    const param_details = { append_to_response: "credits" };
 
-    return getRequeteTmdb(`/movie/${idFilm}`, parametresDetails)
+    return get_requete_tmdb(`/movie/${idFilm}`, param_details)
         .then(({ id, title, release_date, runtime, genres, overview, poster_path, budget, vote_average, credits }) => {
             const realisateur = credits.crew.find(personne => personne.job == "Director");
             return {
@@ -51,52 +46,51 @@ function getFicheFilm(idFilm) {
                 duree: runtime,
                 genres: genres.map(genre => genre.name),
                 resume: overview,
-                affiche: getUrlImage(poster_path),
+                affiche: get_url_image(poster_path),
                 budget,
                 noteTmdb: vote_average,
                 realisateur: realisateur ? realisateur.name : null,
-                statut: getStatutFilm(budget),
-                lienTmdb: `${baseSiteTmdb}${id}`,
+                lienTmdb: `${base_site_tmdb}${id}`,
             };
         });
 }
 
-let idMotCleInde = null;
+let id_inde = null;
 
-function getIdMotCleInde() {
-    if (idMotCleInde) {
-        return Promise.resolve(idMotCleInde);
+function get_id_inde() {
+    if (id_inde) {
+        return Promise.resolve(id_inde);
     }
 
-    return getRequeteTmdb("/search/keyword", { query: nomMotCleInde })
+    return get_requete_tmdb("/search/keyword", { query: "independent film" })
         .then(({ results }) => {
             // on accepte pas les autres mots clé
-            const motCle = results.find(resultat => resultat.name == nomMotCleInde);
-            if (!motCle) {
-                throw new Error(`Mot-clé "${nomMotCleInde}" introuvable`);
+            const mot_cle = results.find(resultat => resultat.name == "independent film");
+            if (!mot_cle) {
+                throw new Error(`Mot-clé "${"independent film"}" introuvable`);
             }
-            idMotCleInde = motCle.id;
-            return idMotCleInde;
+            id_inde = mot_cle.id;
+            return id_inde;
         });
 }
 
 // tri populaire
-function getPageFilmsInde(page = 1) {
-    return getIdMotCleInde()
-        .then(idMotCle => {
+function get_page_films_inde(page = 1) {
+    return get_id_inde()
+        .then(idmot_cle => {
             const parametresInde = {
-                with_keywords: idMotCle,
+                with_keywords: idmot_cle,
                 sort_by: "popularity.desc",
                 page,
             };
-            return getRequeteTmdb("/discover/movie", parametresInde);
+            return get_requete_tmdb("/discover/movie", parametresInde);
         })
         .then(({ results }) => results);
 }
 
 //classement des 10 films inde 
-function getClassInde() {
-    return getPageFilmsInde(1)
+function get_class_inde() {
+    return get_page_films_inde(1)
         .then(films => {
             return films.slice(0, 10).map((film, index) => {
                 return {
@@ -104,30 +98,30 @@ function getClassInde() {
                     id: film.id,
                     titre: film.title,
                     annee: film.release_date ? film.release_date.slice(0, 4) : "Date inconnue",
-                    affiche: getUrlImage(film.poster_path),
+                    affiche: get_url_image(film.poster_path),
                     noteTmdb: film.vote_average,
-                    lienTmdb: `${baseSiteTmdb}${film.id}`,
+                    lienTmdb: `${base_site_tmdb}${film.id}`,
                 };
             });
         });
 }
 
-function getRandomfilmInde() {
-    const pageRandom = Math.floor(Math.random() * nombrePagesMax) + 1;
+function get_random_film_inde() {
+    const pageRandom = Math.floor(Math.random() * nb_pages_max) + 1;
 
-    return getPageFilmsInde(pageRandom)
+    return get_page_films_inde(pageRandom)
         .then(films => {
             if (films.length == 0) {
                 throw new Error("Aucun film indépendant trouvé");
             }
-            const filmRandom = films[Math.floor(Math.random() * films.length)];
-            // envoie l'id pour récupérer la fiche avec getFicheFilm
-            return getFicheFilm(filmRandom.id);
+            const film_random = films[Math.floor(Math.random() * films.length)];
+            // envoie l'id pour récupérer la fiche avec get_fiche_film
+            return get_fiche_film(film_random.id);
         });
 }
 
 export {
-    getFicheFilm,
-    getClassInde,
-    getRandomfilmInde,
+    get_fiche_film,
+    get_class_inde,
+    get_random_film_inde,
 };
