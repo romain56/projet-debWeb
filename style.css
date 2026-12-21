@@ -172,8 +172,9 @@ body {
 
 /* fiche.html */
 .fiche {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 30% 70%;
+  grid-template-rows: 1fr 10%;
   justify-content: space-between;
   font-family: var(--font_display);
   font-size: 1.15rem;
@@ -200,8 +201,7 @@ body {
 
 #bouton_changement_film {
   width: 100%;
-  display: flex;
-  justify-content: center; 
+  grid-column: 1;
   margin-top: 20px;
 }
 
