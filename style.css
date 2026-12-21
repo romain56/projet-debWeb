@@ -1,78 +1,79 @@
-
-
-:root {
-  --bg-grid: #c9cbd4;
-  --grid-line: rgba(0, 0, 0, 0.08);
-  --purple-dark: #251351;
-  --purple-bright: #481db8;
-  --red-accent: #e52d27;
-  --pink-accent: #d95cd7;
-  --black: #111115;
-  --white: #f4f4f6;
-  --gray-btn: #d1d3dc;
-  --pink-cell: #fce4e4;
-  --lavender-cell: #e9e4f5;
-  --font_display: 'Impact', 'Arial Narrow', 'Haettenschweiler', sans-serif;
-  --font_body: Arial, Helvetica, sans-serif;
-  --font_size : 15%;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-
+:root {
+  --purple: #251351;
+  --pink: #CA2B70   ;
+  --font_display: 'Impact', 'Arial Narrow', 'Haettenschweiler', sans-serif;
+  --font_body: Arial, Helvetica, sans-serif;
+}
 
 body {
-  background-color: var(--bg-grid);
-  color: var(--black);
+  background-color: #c9cbd4;
+  color: #000;
   font-family: var(--font_body);
   line-height: 1.5;
   min-height: 100vh;
 }
 
-/* --- Barre de navigation --- */
+/* nav */
 .bar_element {
-  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: auto auto;
   justify-content: space-between;
-  align-items: baseline;
-  border-bottom: 2px solid rgba(0, 0, 0, 0.15);
-  padding-bottom: 12px;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 4%;
   margin-bottom: 24px;
+  background-color: var(--purple);
 }
 
 .logo {
   font-family: var(--font_display);
   font-size: 1.8rem;
-  color: var(--purple-dark);
+  color: #eee;
   text-decoration: none;
 }
 
-
+/* liens */
 .bar_liens {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
   gap: 24px;
   list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .bar_liens a {
   font-family: var(--font_display);
-  text-decoration: none;
-  color: var(--purple-dark);
   font-size: 1.1rem;
   letter-spacing: 1px;
-  padding-bottom: 4px;
   text-transform: uppercase;
+  text-decoration: none;
+  color: #eee;
 }
 
-.bar_liens a:hover {
-  color: var(--purple-bright);
+.bar_liens a:hover,
+.bar_liens a:focus-visible,
+.bar_liens a.active {
+  color: var(--pink);
 }
 
-/* pour index.html */
-.hero {
-    color: var(--purple-dark);
-    padding: 4% 4%;
-    margin-bottom: 3%;
+
+/* index*/
+.princip {
+    color: var(--purple);
+    padding: 4% 4% 2% 4%;
 }
 
-.hero h1 {
+.princip h1 {
   font-family: var(--font_display);
   font-size: 3.1rem;
   line-height: 1.15;
@@ -81,11 +82,15 @@ body {
   letter-spacing: 1px;
 }
 
-.hero p {
+h1 strong{
+  color: var(--pink);
+}
+
+.princip p {
   font-size: 1.1rem;
   max-width: 720px;
-  margin-bottom: 30px;
-  color: var(--purple-dark);
+  margin: 20px 0;
+  color: var(--purple);
 }
 
 #bouton_changement{
@@ -93,13 +98,36 @@ body {
 }
 
 .bouton {
-  background-color: var(--purple-dark);
-  color: var(--white);
+  background-color: var(--purple);
+  color: #eee;
   padding: 18px 36px;
   text-decoration: none;
   font-family: var(--font_display);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.bouton:hover,
+.bouton:focus-visible {
+  background-color: var(--pink);
+  color: var(--purple);
+}
+
+.lien_decouvre {
+  margin-top: 50px;
+  color: var(--purple);
+  font-weight: bold;
+  text-decoration: underline;
+  text-decoration-color: var(--purple);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.lien_decouvre:hover,
+.lien_decouvre:focus-visible {
+  text-decoration-color: var(--pink);
+  color: var(--pink);
+}
 
 /* classement  */
 .classement {
@@ -110,8 +138,8 @@ body {
 .classement h2 {
   margin: 0;
   padding: 10px 16px;
-  background-color: var(--purple-dark);
-  color: var(--white);
+  background-color: var(--purple);
+  color: #eee;
   font-family: var(--font_display);
   font-size: 1.1rem;
   letter-spacing: 1px;
@@ -133,17 +161,17 @@ body {
 }
 
 .film_classement:nth-child(odd) {
-  background-color: var(--white);
+  background-color: #eee;
 }
 
 .film_classement:nth-child(even) {
-  background-color: var(--lavender-cell);
+  background-color: #e9e4f5;
 }
 
 .film_rang {
   font-family: var(--font_display);
   font-size: 1.4rem;
-  color: var(--purple-bright);
+  color: var(--pink);
 }
 
 .film_affiche {
@@ -151,11 +179,11 @@ body {
   width: 40px;
   aspect-ratio: 2 / 3;
   object-fit: cover;
-  background-color: var(--purple-dark);
+  background-color: var(--purple);
 }
 
 .film_titre {
-  color: var(--purple-dark);
+  color: var(--purple);
   font-weight: bold;
   text-decoration: none;
 }
@@ -166,7 +194,7 @@ body {
 }
 
 .film_annee {
-  color: var(--purple-dark);
+  color: var(--purple);
   font-size: 1rem;
 }
 
@@ -290,18 +318,17 @@ body {
 
 
 .site-footer {
-  border-top: 2px solid var(--black);
-  padding-top: 12px;
   margin-top: 40px;
-  display: flex;
-  font-family: var(--font_display);
-  font-size: 0.9rem;
-  gap: 16px;
-  color: var(--black);
+  padding: 16px 4%;
+  border-top: 2px solid var(--purple);
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--purple);
 }
 
-#logo_tmdb {
-  filter: brightness(0%);
+.site-footer a {
+  color: var(--purple);
+  font-weight: bold;
 }
 
 
