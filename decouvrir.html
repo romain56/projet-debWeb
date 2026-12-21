@@ -3,74 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BLOCKDAUTEUR — Decouvrir</title>
+  <title>BLOCKDAUTEUR — Découvrir</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header class="bar_element">
-      <a href="index.html" class="logo">BLOCKDAUTEUR </a>
+      <a href="index.html" class="logo">BLOCKDAUTEUR</a>
       <nav>
         <ul class="bar_liens">
-          <li><a href="index.html" class="active">Accueil</a></li>
+          <li><a href="index.html">Accueil</a></li>
           <li><a href="fiche.html">La fiche</a></li>
-          <li><a href="decouvrir.html">Découvrir</a></li>
+          <li><a href="decouvrir.html" class="active">Découvrir</a></li>
         </ul>
       </nav>
     </header>
 
     <main>
       <section class="discover-header">
-        <h1>
-          Si tu ne jures que par les gros<br>
-          triples A, viens laaaaaaaa !!!!!!
-        </h1>
+        <h1>C'est quoi un film indépendant ?</h1>
         <p>
-          En fonction des blockbusters, ou films d'auteur que t'as eus dans le quiz, t'as leur équivalent sur cette page.
+          Sur Blockdauteur, on aime bien faire simple. Un film indépendant, c'est d'abord un film produit
+          en dehors des gros studios hollywoodiens, souvent avec un petit budget, mais avec une vraie liberté
+          de ton pour le réalisateur. C'est surtout indépendant vis à vis des tendances des gros de l'industrie 
+          car très peu de film distribué sont réelement indépendant, dans ce cas on parle d'auto production.
         </p>
+      </section>
 
-        <form class="filter-bar" action="#" method="get">
-          <label for="search-movie">Filtre simple :</label>
-          <input type="text" id="search-movie" name="q" placeholder="Select / recherche TMDB : film connu">
-          <button type="submit" class="btn-filter">Chercher des pistes Indé</button>
-        </form>
+      <section class="description_film">
+        <p>
+          <strong>Notre règle sur le site :</strong> comme la notion d'indé reste assez floue selon les gens,
+          on s'est fixé un repère simple. Si le budget du film est en dessous de
+          <strong>20 000 000 $</strong>, on le classe en <strong>indépendant</strong>. Au-dessus,
+          on passe dans la catégorie <strong>blockbuster</strong>. Si le budget n'est pas renseigné,
+          on préfère ne pas deviner.
+        </p>
       </section>
 
       <section>
-        <table class="data-table discover-table">
-          <thead>
-            <tr>
-              <th>Si tu connais</th>
-              <th>Essaie côté indé</th>
-              <th>Lien</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="col-known">Inception / SF cérébrale</td>
-              <td class="col-indie">Primer / Coherence</td>
-              <td>Même casse-tête temporel, zéro CGI hors de prix.</td>
-            </tr>
-            <tr>
-              <td class="col-known">Jurassic Park / Aventure</td>
-              <td class="col-indie">Monsters (G. Edwards)</td>
-              <td>Même tension de créature, mais en road-movie fauché.</td>
-            </tr>
-            <tr>
-              <td class="col-known">The Dark Knight / Polar</td>
-              <td class="col-indie">Le Samouraï / Cure</td>
-              <td>Même ambiance nocturne et paranoïa sèche.</td>
-            </tr>
-          </tbody>
+        <table class="tableau discover-table">
+          <tr>
+            <th>Blockbuster</th>
+            <th>Indépendant</th>
+          </tr>
+          <tr>
+            <td class="col-known">Gros studios et budgets XXL (20M $ et +)</td>
+            <td class="col-indie">Productions plus modestes (moins de 20M $)</td>
+          </tr>
+          <tr>
+            <td class="col-known">Sortie mondiale et grosse budget promo (2x celui du film) </td>
+            <td class="col-indie">Circuits de festivals et bouche-à-oreille</td>
+          </tr>
+          <tr>
+            <td class="col-known">Fait pour plaire au plus grand nombre</td>
+            <td class="col-indie">Vrai vision avec un auteur derrière</td>
+          </tr>
         </table>
+      </section>
+
+      <section id="bouton_changement_film">
+        <a href="fiche.html" class="bouton">voir une fiche film</a>
       </section>
     </main>
 
     <footer class="site-footer">
-      <strong> Romain BON, </strong> <strong>Pierre CASIER, </strong> <strong>jélis, </strong> 
-      api :
-      <a href="https://www.themoviedb.org/?language=fr"> TMDB</a>
+      <strong>Romain BON,</strong> <strong>Pierre CASIER,</strong> <strong>jélis IBEHRIN</strong>
+      ce site a été fait via l'API
+      <a href="https://www.themoviedb.org/?language=fr">TMDB</a>
     </footer>
-  </div>
+
 </body>
 </html>
