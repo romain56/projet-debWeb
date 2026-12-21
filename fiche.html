@@ -25,7 +25,11 @@
       <section class="image_film">
 
         <div id="film-container">
+
+          <!-- en cas de panne de l'API
           <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/tmdb.webp" alt="logo tmdb" width="300" height="500" id="logo_tmdb">
+          -->
+          
         </div>
 
       </section>
@@ -35,12 +39,14 @@
         <!-- Les détails (titre, budget, etc.) seront injectés ici -->
         <div id="film-details">
           
-          <h2 id="infos_titre">${titre} (${annee})</h2>
-        <p><strong>Réalisateur :</strong> ${realisateur ?? "Inconnu"}</p>
-        <p><strong>Durée :</strong> ${duree} min | <strong>Genres :</strong> ${genres.join(", ")}</p>
-        <p><strong>Statut :</strong> ${statut} | <strong>Note TMDB :</strong> ${noteTmdb.toFixed(1)}/10</p>
-        <p><strong>Budget :</strong> ${budget ? budget.toLocaleString("fr-FR") + " $" : "Non renseigné"}</p>
-        <p><strong>Synopsis :</strong> ${resume}</p>
+         <!-- en cas de perte de l'api
+<h2 id="infos_titre">${titre} (${annee})</h2>
+<p><strong>Réalisateur :</strong> ${realisateur ?? "Inconnu"}</p>
+<p><strong>Durée :</strong> ${duree} min | <strong>Genres :</strong> ${genres.join(", ")}</p>
+<p><strong>Statut :</strong> ${statut} | <strong>Note TMDB :</strong> ${noteTmdb.toFixed(1)}/10</p>
+<p><strong>Budget :</strong> ${budget ? budget.toLocaleString("fr-FR") + " $" : "Non renseigné"}</p>
+<p><strong>Synopsis :</strong> ${resume}</p>
+-->
         <p><a href="${lienTmdb}" target="_blank" rel="noopener">Voir la fiche sur TMDB</a></p>
         </div>
       </section>
