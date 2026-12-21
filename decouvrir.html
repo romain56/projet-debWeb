@@ -3,81 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ce qu'est un film indépendant, et ce qui le distingue d'un blockbuster.">
   <title>BLOCKDAUTEUR : Découvrir</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="page_decouvrir">
-
+<body>
+ 
   <header class="bar_element">
     <a href="index.html" class="logo">BLOCKDAUTEUR </a>
     <nav>
       <ul class="bar_liens">
         <li><a href="index.html">Accueil</a></li>
         <li><a href="fiche.html">Fiche random</a></li>
-        <li><a href="decouvrir.html" class="active">Découvrir</a></li>
+        <li><a href="decouvrir.html" class="active" aria-current="page">Découvrir</a></li>
       </ul>
     </nav>
   </header>
-
+ 
   <main>
-    <section class="discover-header">
-      <h1>C'est quoi un film indépendant ?</h1>
+    <section class="princip">
+      <h1>C'est quoi un <strong>film indépendant</strong> ?</h1>
       <p>
         Sur Blockdauteur on fait assez simple : un film indé c'est surtout un film produit hors des gros
-        studios, souvent avec moins de moyens et plus de liberté pour le réal. Après en vrai très peu de
+        studios. Souvent, il va s'agit d'un film produit avec moins de moyens et plus de liberté pour le réal. Après, très peu de
         films distribués sont 100% indépendants, sinon on est vite sur de l'autoproduction.
       </p>
     </section>
+ 
+    <section class="comparatif">
+      <table class="tableau_comparatif">
+        <caption>Blockbuster ou indé : les grandes différences</caption>
+        <thead>
+          <tr>
+            <th scope="col">Blockbuster</th>
+            <th scope="col">Indépendant</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Grands studios, budgets souvent au-delà de 20 M$</td>
+            <td>Petites sociétés de production, budgets plus modestes</td>
+          </tr>
+          <tr>
+            <td>Sortie large et grosse promotion</td>
+            <td>Festivals, bouche-à-oreille, diffusion plus ciblée</td>
+          </tr>
+          <tr>
+            <td>Format pensé pour toucher le plus de monde</td>
+            <td>Plus de risques, un vrai point de vue d'auteur</td>
+          </tr>
+        </tbody>
+      </table>
 
-    <section class="bloc_regle">
-      <p>
-        <strong>Notre règle :</strong> vu que tout le monde n'a pas la même définition, on se base sur le
-        budget TMDB. En dessous de <strong>20 000 000 $</strong> on met <strong>indépendant</strong>, au
-        dessus <strong>blockbuster</strong>, et si c'est pas renseigné on n'invente pas.
-      </p>
-    </section>
-
-    <section class="comparatif_bloc">
-      <h2>Blockbuster vs Indé</h2>
-
-      <div class="comparatif_ligne">
-        <div class="comparatif_blocbuster">
-          <p><strong>Blockbuster</strong> — 20M $ et +, gros studios</p>
-        </div>
-        <div class="comparatif_inde">
-          <p><strong>Indépendant</strong> — moins de 20M $, prod plus légère</p>
-        </div>
+      <p class="decouvre_compris">Si t'as tout compris par décrouvir un nouveau film indépendant !</p>
+ 
+      <div id="bouton_changement">
+        <a href="fiche.html" class="bouton">Film aléatoire</a>
       </div>
-
-      <div class="comparatif_ligne">
-        <div class="comparatif_blocbuster">
-          <p>Sortie large, gros budget promo (souvent le double du film)</p>
-        </div>
-        <div class="comparatif_inde">
-          <p>Festivals, bouche-à-oreille, diffusion plus ciblée</p>
-        </div>
-      </div>
-
-      <div class="comparatif_ligne">
-        <div class="comparatif_blocbuster">
-          <p>Format calibré pour toucher le plus de monde</p>
-        </div>
-        <div class="comparatif_inde">
-          <p>Plus risqué, vrai point de vue d'auteur</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="bouton_changement_film">
-      <a href="fiche.html" class="bouton">film aléatoire</a>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <strong> Romain BON, </strong> <strong>Pierre CASIER, </strong> <strong>jélis, </strong>
-    ce site a été fait via l'API
-    <a href="https://www.themoviedb.org/?language=fr"> TMDB</a>
-  </footer>
-
+ 
+<footer class="site-footer">
+  <p>Romain BON, Pierre CASIER, Jélis IBÉHRIN</p>
+  <p>Ce site a été fait via l'API <a href="https://www.themoviedb.org/?language=fr">TMDB</a></p>
+</footer>
+ 
 </body>
 </html>
+ 

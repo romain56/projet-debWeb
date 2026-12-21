@@ -19,6 +19,12 @@ body {
   min-height: 100vh;
 }
 
+/* accessibilité clavier */
+:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
+
 /* nav */
 .bar_element {
   position: sticky;
@@ -29,19 +35,18 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 16px 4%;
+  padding: 12px 4%;
   margin-bottom: 24px;
   background-color: var(--purple);
 }
 
 .logo {
   font-family: var(--font_display);
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   color: #eee;
   text-decoration: none;
 }
 
-/* liens */
 .bar_liens {
   display: grid;
   grid-auto-flow: column;
@@ -51,9 +56,13 @@ body {
   padding: 0;
 }
 
+.bar_liens li:not(:last-child) {
+  display: none;
+}
+
 .bar_liens a {
   font-family: var(--font_display);
-  font-size: 1.1rem;
+  font-size: 1rem;
   letter-spacing: 1px;
   text-transform: uppercase;
   text-decoration: none;
@@ -81,9 +90,10 @@ body {
   margin-bottom: 20px;
   letter-spacing: 1px;
 }
-
-h1 strong{
+ 
+strong {
   color: var(--pink);
+  font: bold;
 }
 
 .princip p {
@@ -198,125 +208,100 @@ h1 strong{
   font-size: 1rem;
 }
 
-/* fiche.html */
+/* fiche*/
 .fiche {
   display: grid;
-  grid-template-columns: 30% 70%;
-  grid-template-rows: 1fr 10%;
-  justify-content: space-between;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 0 4%;
   font-family: var(--font_display);
   font-size: 1.15rem;
   letter-spacing: 1px;
   margin-bottom: 6px;
 }
-
+ 
+.image_film {
+  justify-self: center;
+  max-width: 300px;
+}
+ 
+.image_film img {
+  display: block;
+  width: 80%;
+}
+ 
 .description_film {
-  background-color: var(--white);
-  color: var(--purple-dark);
-  padding: 16px 20px;
+  background-color: #eee;
+  color: var(--purple);
+  padding: 16px;
   font-family: var(--font_display);
-  font-size: 0.9rem;
+  font-size: 1rem;
   letter-spacing: 1px;
   margin-bottom: 6px;
-  text-transform: uppercase;
 
 }
-
-#infos_titre{
+.description_film p{
+    font: normal;
+}
+ 
+#infos_titre {
   text-align: center;
-  font-size: 300%;
+  font-size: 1.8rem;
 }
 
-#bouton_changement_film {
+/* decouvrir*/ 
+.comparatif {
+  padding: 0 4%;
+  margin-bottom: 24px;
+}
+ 
+.tableau_comparatif {
   width: 100%;
-  grid-column: 1;
-  margin-top: 20px;
+  border-collapse: collapse;
+  color: var(--purple);
 }
-
-
-/* --- PAGE 3 : DECOUVRIR.HTML --- */
-.discover-header {
-  padding: 2% 4%;
-  margin-bottom: 16px;
-}
-
-.discover-header h1 {
+ 
+.tableau_comparatif caption {
+  padding: 10px 12px;
+  background-color: var(--purple);
+  color: #eee;
   font-family: var(--font_display);
-  font-size: 2.8rem;
-  line-height: 1.1;
-  color: var(--purple-dark);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 12px;
-}
-
-.discover-header p {
-  font-size: 1.05rem;
-  max-width: 760px;
-  margin-bottom: 14px;
-}
-
-.bloc_regle {
-  max-width: 760px;
-  margin-left: 4%;
-  margin-right: 4%;
-  margin-bottom: 24px;
-  padding: 14px 18px;
-  background-color: var(--white);
-  border-left: 6px solid var(--purple-dark);
-}
-
-.comparatif_bloc {
-  max-width: 820px;
-  margin-left: 4%;
-  margin-right: 4%;
-  margin-bottom: 24px;
-  border: 2px solid var(--purple-dark);
-}
-
-.comparatif_bloc h2 {
-  margin: 0;
-  padding: 10px 16px;
-  background-color: var(--purple-dark);
-  color: var(--white);
-  font-family: var(--font_display);
-  font-size: 1.1rem;
+  font-size: 1rem;
   letter-spacing: 1px;
   text-transform: uppercase;
+  text-align: left;
+}
+ 
+.tableau_comparatif th {
+  padding: 8px 12px;
+  font-family: var(--font_display);
+  font-weight: normal;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--pink);
+  background-color: #eee;
+}
+ 
+.tableau_comparatif td {
+  width: 50%;
+  padding: 10px 12px;
+  vertical-align: top;
 }
 
-.comparatif_ligne {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.decouvre_compris{
+  margin: 20px 0 ;
+}
+ 
+tbody tr:nth-child(odd) {
+  background-color: #e9e4f5;
+}
+ 
+tbody tr:nth-child(even) {
+  background-color: #eee;
 }
 
-.comparatif_blocbuster {
-  padding: 14px 16px;
-  background-color: var(--pink-cell);
-  border-right: 1px solid var(--purple-dark);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
-}
-
-.comparatif_inde {
-  padding: 14px 16px;
-  background-color: var(--lavender-cell);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
-}
-
-.page_decouvrir #bouton_changement_film {
-  grid-column: auto;
-  margin-left: 4%;
-  margin-top: 24px;
-  margin-bottom: 48px;
-}
-
-@media (max-width: 680px) {
-  .comparatif_ligne {
-    grid-template-columns: 1fr;
-  }
-}
-
-
+/* footer  */
 .site-footer {
   margin-top: 40px;
   padding: 16px 4%;
@@ -330,15 +315,102 @@ h1 strong{
   color: var(--purple);
   font-weight: bold;
 }
+footer strong{
+  color: var(--purple);
+}
 
-
-/* responsive quand on met sa souris par dessus */
-@media (max-width: 680px) {
-  .navbar {
-    flex-direction: column;
-    gap: 10px;
+@media (min-width: 768px) {
+ 
+  /* nav */
+  .bar_element {
+    padding: 16px 4%;
   }
-  .hero h1 {
-    font-size: 2.2rem;
+
+  .logo {
+    font-size: 1.8rem;
+  }
+
+  /* les 3 liens réapparaissent */
+  .bar_liens li:not(:last-child) {
+    display: list-item;
+  }
+
+  .bar_liens a {
+    font-size: 1.1rem;
+  }
+ 
+  /* index */
+  .princip h1 {
+    font-size: 3.1rem;
+  }
+ 
+  .princip p {
+    font-size: 1.1rem;
+  }
+ 
+  #bouton_changement {
+    padding: 18px 36px;
+  }
+ 
+  .bouton {
+    padding: 18px 36px;
+  }
+ 
+  .classement {
+    max-width: 640px;
+  }
+ 
+  .classement h2 {
+    padding: 10px 16px;
+    font-size: 1.1rem;
+  }
+ 
+  .film_classement {
+    grid-template-columns: 2.5rem 40px 1fr auto;
+    gap: 16px;
+    padding: 8px 16px;
+  }
+ 
+  .film_rang {
+    font-size: 1.4rem;
+  }
+ 
+  .film_annee {
+    font-size: 1rem;
+  }
+ 
+  /* fiche */
+  .fiche {
+    grid-template-columns: 30% 70%;
+    gap: 0;
+  }
+ 
+  .image_film {
+    justify-self: stretch;
+    max-width: none;
+  }
+ 
+  .description_film {
+    padding: 16px 20px;
+  }
+ 
+  #infos_titre {
+    font-size: 300%;
+  }
+
+  /* decouvrir */
+ 
+  .comparatif {
+    max-width: 820px;
+  }
+ 
+  .tableau_comparatif caption {
+    padding: 10px 16px;
+    font-size: 1.1rem;
+  }
+ 
+  .tableau_comparatif th,
+  .tableau_comparatif td {
+    padding: 12px 16px;
   }
 }

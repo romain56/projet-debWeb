@@ -26,8 +26,7 @@ function afficher_film() {
 }
 
 /**
- * Injection du film dans le DOM
- * Adapte les noms des propriétés (title, backdrop_path, budget, etc.)
+ * Ajoute dans le DOM
  * selon ce que renvoie la fonction getRequeteTmbd()
  */
 function creer_fiche_film({ titre, annee, duree, genres, resume, affiche, budget, noteTmdb, realisateur, lienTmdb } = {}) {

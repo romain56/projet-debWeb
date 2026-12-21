@@ -18,7 +18,7 @@ function afficher_classement() {
         });
 }
 
-// ajoute le html 
+// ajoute dans le DOM
 function creer_classement(films) {
     let lignes = "";
 
