@@ -34,7 +34,7 @@ function getUrlImage(cheminImage, taille = "w342") {
 
 // su budget charge pas
 function getStatutFilm(budget) {
-    if (budget === 0) {
+    if (budget == 0) {
         return "inconnu";
     }
     return budget < seuilBudgetInde ? "independant" : "blockbuster";
