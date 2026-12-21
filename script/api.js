@@ -18,23 +18,23 @@ function getRequeteTmdb(chemin, parametresPlus = {}) {
     const options = {};
 
     if (jetonBearer) {
-        options.headers = { Authorization: "Bearer ${jetonBearer}" };
+        options.headers = { Authorization: `Bearer ${jetonBearer}` };
     } else {
         parametres.set("api_key", cleApi);
     }
 
     //fetch retourne une promesse
-    return fetch("${baseApiTmdb}${chemin}?${parametres}", options)
+    return fetch(`${baseApiTmdb}${chemin}?${parametres}`, options)
     .then(response => {
             if (!response.ok) {
-                throw new Error("Erreur TMDB : ${response.status}");
+                throw new Error(`Erreur TMDB : ${response.status}`);
             }
             return response.json()
         });
 }
 
 function getUrlImage(cheminImage, taille = "w342") {
-    return cheminImage ? "${baseImageTmdb}${taille}${cheminImage}" : null;
+    return cheminImage ? `${baseImageTmdb}${taille}${cheminImage}` : null;
 }
 
 // su budget charge pas
@@ -65,7 +65,7 @@ function getFicheFilm(idFilm) {
                 noteTmdb: vote_average,
                 realisateur: realisateur ? realisateur.name : null,
                 statut: getStatutFilm(budget),
-                lienTmdb: "${baseSiteTmdb}${id}",
+                lienTmdb: `${baseSiteTmdb}${id}`,
             }
         });
 }
