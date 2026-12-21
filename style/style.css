@@ -19,6 +19,7 @@ body {
   min-height: 100vh;
 }
 
+
 /* accessibilité clavier */
 :focus-visible {
   outline: 3px solid var(--pink);
@@ -306,7 +307,7 @@ tbody tr:nth-child(even) {
   margin-top: 40px;
   padding: 16px 4%;
   border-top: 2px solid var(--purple);
-  font-size: 0.85rem;
+  font-size: 1rem;
   text-align: center;
   color: var(--purple);
 }
