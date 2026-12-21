@@ -1,50 +1,47 @@
 import {
-    getMeteoAirQuality
-  } from "./api.js";
+    getFicheFilm
+  } from './api.js';
 
-let formCities;
-let selectCities;
-let divMeteos;
-let btnMeteo;
+let divFilmContainer;
+let divFilmDetails;
 
-
-function init(evt) {
-    formCities = document.querySelector("#formCities");
-    formCities.addEventListener("submit", displayMeteo);
-    selectCities = document.querySelector("#cities");
-    btnMeteo = this.querySelector("#btnMeteo")
-    divMeteos = document.querySelector("#meteos");
+function init() {
+  divFilmContainer = document.querySelector("#film-container");
+  divFilmDetails = document.querySelector("#film-details");
+  afficher_film(27205);
 }
 
 
-function displayMeteo(evt) {
-    evt.preventDefault();
-    divMeteos.innerHTML = ""; /* on supprime les éléments de la divMeteos */
-    getMeteoAirQuality("Paris","FR").then(dataMeteo=>console.log(dataMeteo))
+function afficher_film(id) {
+
+    getFicheFilm(id).then(data => {
+      console.log(data);//affiche la data pour debugger plus facilement.
+      creer_fiche_film(data);
+    })
+    .catch(err => { //pour prevenir les erreurs et bug.
+      console.error("Erreur API TMDB :", err);
+      divFilmContainer.innerHTML = "<p>Impossible de charger le film.</p>";
+    });
 
 }
 
+/**
+ * Injection du film dans le DOM
+ * Adapte les noms des propriétés (title, backdrop_path, budget, etc.)
+ * selon ce que renvoie exactement ta fonction getRequeteTmbd()
+ */
+function creer_fiche_film( { titre, annee, duree, genres, resume, affiche, budget, noteTmdb, realisateur, statut, lienTmdb } = {} ) {
+    divFilmContainer.innerHTML = `<img src="${affiche}" alt="Affiche de ${titre}">`;
 
-
-/** Création dans le DOM d'un wiget météo. 
-* @param {Object} meteo : objet disposant des propriétés suivantes
-*             name : nom de la ville
-*             country: pays
-*             icon : icon du temps actuel
-*             description : description textuelle du temps actuel
-*             aqi : alerte pollution 
-*      
-*/
-function createWidgetMeteo({ name, country, icon, description, aqi } = {}) {
-    let classAqi = aqi < 50 ? "good" : aqi < 100 ? "medium" : "bad"
-    const meteoHtml = `
-        <div class="meteoJour">
-        <p class="ville">${name}, ${country}</p>
-        <img src="http://openweathermap.org/img/w/${icon}.png" alt="${description}" title="${description}" />
-        <p class="pollution ${classAqi}">pollution:${aqi}</p>
-        </div >
-        `;
-    divMeteos.insertAdjacentHTML("beforeend", meteoHtml);
+    divFilmDetails.innerHTML = `
+        <h2 id="infos_titre">${titre} (${annee})</h2>
+        <p><strong>Réalisateur :</strong> ${realisateur ?? "Inconnu"}</p>
+        <p><strong>Durée :</strong> ${duree} min | <strong>Genres :</strong> ${genres.join(", ")}</p>
+        <p><strong>Statut :</strong> ${statut} | <strong>Note TMDB :</strong> ${noteTmdb.toFixed(1)}/10</p>
+        <p><strong>Budget :</strong> ${budget ? budget.toLocaleString("fr-FR") + " $" : "Non renseigné"}</p>
+        <p><strong>Synopsis :</strong> ${resume}</p>
+        <p><a href="${lienTmdb}" target="_blank" rel="noopener">Voir la fiche sur TMDB</a></p>
+    `;
 }
 
 document.addEventListener("DOMContentLoaded", init);

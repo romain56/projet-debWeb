@@ -126,10 +126,10 @@ body {
   vertical-align: top;
 }
 
-
-/* quiz.html */
-.quiz-hud {
+/* fiche.html */
+.fiche {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   font-family: var(--font_display);
   font-size: 1.15rem;
@@ -137,131 +137,30 @@ body {
   margin-bottom: 6px;
 }
 
-.progress-track {
-  width: 100%;
-  height: 10px;
-  background-color: #a9abb8;
-  border: 1px solid var(--black);
-  margin-bottom: 20px;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 50%; /* Exemple : Manche 05/10 */
-  background-color: var(--purple-bright);
-}
-
-.quiz-frame {
-  background-color: var(--black);
-  border: 2px solid var(--black);
-  padding: 16px 20px;
-  margin-bottom: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 360px;
-}
-
-.frame-meta {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font_display);
-  font-size: 0.85rem;
-  letter-spacing: 1px;
-  color: var(--pink-accent);
-  text-transform: uppercase;
-}
-
-.frame-meta.bottom {
-  color: #b5b5c3;
-}
-
-.frame-center {
-  background-color: var(--purple-dark);
-  border: 2px solid var(--purple-bright);
-  padding: 50px 20px;
-  text-align: center;
-  margin: 24px 0;
-  color: var(--white);
-}
-
-.frame-center h2 {
-  font-family: var(--font_display);
-  font-size: 2rem;
-  letter-spacing: 1.5px;
-  margin-bottom: 10px;
-  text-transform: uppercase;
-}
-
-.frame-center p {
-  font-size: 1rem;
-  color: #d6d6e6;
-}
-
-.quiz-choices {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.choice-btn {
-  text-align: left;
-  padding: 20px 24px;
-  border: 2px solid var(--black);
-  color: var(--white);
-  cursor: pointer;
-  transition: transform 0.1s ease;
-}
-
-.choice-btn:hover {
-  transform: translate(-2px, -2px);
-}
-
-.choice-btn.blockbuster {
-  background-color: var(--red-accent);
-}
-
-.choice-btn.indie {
-  background-color: var(--purple-bright);
-}
-
-.choice-btn .key-hint {
-  display: block;
-  font-family: var(--font_display);
-  font-size: 0.9rem;
-  margin-bottom: 4px;
-  opacity: 0.9;
-}
-
-.choice-btn .choice-title {
-  display: block;
-  font-family: var(--font_display);
-  font-size: 1.7rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.choice-btn .choice-sub {
-  font-size: 0.95rem;
-}
-
-.quiz-feedback {
+.description_film {
   background-color: var(--white);
-  border: 2px solid var(--black);
-  border-left: 8px solid var(--pink-accent);
+  color: var(--purple-dark);
   padding: 16px 20px;
-  margin-bottom: 24px;
-}
-
-.quiz-feedback .feedback-label {
   font-family: var(--font_display);
-  color: var(--purple-bright);
   font-size: 0.9rem;
   letter-spacing: 1px;
   margin-bottom: 6px;
   text-transform: uppercase;
+
 }
+
+#infos_titre{
+  text-align: center;
+  font-size: 300%;
+}
+
+#bouton_changement_film {
+  width: 100%;
+  display: flex;
+  justify-content: center; 
+  margin-top: 20px;
+}
+
 
 /* --- PAGE 3 : DECOUVRIR.HTML --- */
 .discover-header {
@@ -347,6 +246,11 @@ body {
   color: var(--black);
 }
 
+#logo_tmdb {
+  filter: brightness(0%);
+}
+
+
 /* responsive quand on met sa souris par dessus */
 @media (max-width: 680px) {
   .navbar {
@@ -355,8 +259,5 @@ body {
   }
   .hero h1 {
     font-size: 2.2rem;
-  }
-  .quiz-choices {
-    grid-template-columns: 1fr;
   }
 }

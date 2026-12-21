@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BLOCKDAUTEUR — Quiz</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="module" href="script/main.js">
+  <script type="module" src="script/main.js"></script>
 </head>
 <body>
 
@@ -13,45 +13,48 @@
       <a href="index.html" class="logo"> BLOCKDAUTEUR </a>
       <nav>
         <ul class="bar_liens">
-          <li><a href="index.html" class="active">Accueil</a></li>
+          <li><a href="index.html">Accueil</a></li>
           <li><a href="fiche.html">La fiche</a></li>
           <li><a href="decouvrir.html">Découvrir</a></li>
         </ul>
       </nav>
     </header>
 
-    <main>
-      <div class="quiz-hud">
+    <main class="fiche">
 
-      <section class="quiz-frame">
+      <section class="image_film">
 
-        <div id="#meteo"></div>
-        <div class="frame-center">
-          <h2>Cadre central unique</h2>
-          <p>
-            Photogramme injecté depuis l'API TMDB<br>
-            (pas de lecteur audio, pas de sélecteur latéral)
-          </p>
+        <div id="film-container">
+          <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/tmdb.webp" alt="logo tmdb" width="300" height="500" id="logo_tmdb">
         </div>
 
       </section>
 
 
-      <section class="quiz-feedback" aria-live="polite">
-        <p class="feedback-label">Réponse après clic (aria-live="polite")</p>
-        <p> « Oui, là on est clairement sur du budget qui paie trois hélicos avant même le générique. » —
-          [Titre TMDB], budget / société issus de la requête détails, + bouton <strong>Manche suivante</strong>.
-        </p>
+      <section class="description_film">
+        <!-- Les détails (titre, budget, etc.) seront injectés ici -->
+        <div id="film-details">
+          
+          <h2 id="infos_titre">${titre} (${annee})</h2>
+        <p><strong>Réalisateur :</strong> ${realisateur ?? "Inconnu"}</p>
+        <p><strong>Durée :</strong> ${duree} min | <strong>Genres :</strong> ${genres.join(", ")}</p>
+        <p><strong>Statut :</strong> ${statut} | <strong>Note TMDB :</strong> ${noteTmdb.toFixed(1)}/10</p>
+        <p><strong>Budget :</strong> ${budget ? budget.toLocaleString("fr-FR") + " $" : "Non renseigné"}</p>
+        <p><strong>Synopsis :</strong> ${resume}</p>
+        <p><a href="${lienTmdb}" target="_blank" rel="noopener">Voir la fiche sur TMDB</a></p>
+        </div>
       </section>
 
-
+      <section id="bouton_changement_film" >
+        <a href="fiche.html" class ="bouton"> film suivant </a>
+      </section>
     </main>
 
     <footer class="site-footer">
-      <strong> Romain BON, </strong> <strong> Pierre CASIER, </strong> <strong>jélis, </strong> 
-      ce site a été fait via l'API
-      <a href="https://www.themoviedb.org/?language=fr"> TMDB</a>
+      <strong> Romain BON </strong> <strong> Pierre CASIER </strong> <strong>jélis ibérin</strong> 
+      API
+      <a href="https://www.themoviedb.org/?language=fr"> <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/tmdb.webp" alt="logo tmdb" width="25" height="30" id="logo_tmdb"></a>
     </footer>
-  </div>
+
 </body>
 </html>
