@@ -64,6 +64,25 @@ function getFicheFilm(idFilm) {
         });
 }
 
+let idMotCleInde = null;
+ 
+function getIdMotCleInde() {
+    if (idMotCleInde) {
+        return Promise.resolve(idMotCleInde);
+    }
+ 
+    return getRequeteTmdb("/search/keyword", { query: nomMotCleInde })
+        .then(({ results }) => {
+            // on accepte pas les autres mots clé
+            const motCle = results.find(resultat => resultat.name == nomMotCleInde);
+            if (!motCle) {
+                throw new Error(`Mot-clé "${nomMotCleInde}" introuvable`);
+            }
+            idMotCleInde = motCle.id;
+            return idMotCleInde;
+        });
+}
+
 export {
     getFicheFilm,
 };
