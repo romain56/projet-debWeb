@@ -8,6 +8,7 @@ const baseSiteTmdb = "https://www.themoviedb.org/movie/";
 const seuilBudgetInde = 20000000;
 
 function getRequeteTmdb(chemin, parametresPlus = {}) {
+    //change langue par fr par défault dans un objet param
     const parametres = new URLSearchParams({ language: "fr-FR", ...parametresPlus });
     const options = {};
 
@@ -17,6 +18,7 @@ function getRequeteTmdb(chemin, parametresPlus = {}) {
         parametres.set("api_key", cleApi);
     }
 
+    //fetch retourne une promesse
     return fetch(`${baseApiTmdb}${chemin}?${parametres}`, options)
         .then(response => {
             if (!response.ok) {
@@ -30,6 +32,7 @@ function getUrlImage(cheminImage, taille = "w342") {
     return cheminImage ? `${baseImageTmdb}${taille}${cheminImage}` : null;
 }
 
+// su budget charge pas
 function getStatutFilm(budget) {
     if (budget === 0) {
         return "inconnu";
@@ -38,6 +41,7 @@ function getStatutFilm(budget) {
 }
 
 function getFicheFilm(idFilm) {
+    //avoir réalisateur
     const parametresDetails = { append_to_response: "credits" };
 
     return getRequeteTmdb(`/movie/${idFilm}`, parametresDetails)
