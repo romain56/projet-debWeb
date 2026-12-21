@@ -3,70 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BLOCKDAUTEUR — Découvrir</title>
+  <title>BLOCKDAUTEUR : Découvrir</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="page_decouvrir">
 
-    <header class="bar_element">
-      <a href="index.html" class="logo">BLOCKDAUTEUR</a>
-      <nav>
-        <ul class="bar_liens">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="fiche.html">La fiche</a></li>
-          <li><a href="decouvrir.html" class="active">Découvrir</a></li>
-        </ul>
-      </nav>
-    </header>
+  <header class="bar_element">
+    <a href="index.html" class="logo">BLOCKDAUTEUR </a>
+    <nav>
+      <ul class="bar_liens">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="fiche.html">La fiche</a></li>
+        <li><a href="decouvrir.html" class="active">Découvrir</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <main>
-      <section class="discover-header">
-        <h1>C'est quoi un film indépendant ?</h1>
-        <p>
-          Sur Blockdauteur, on aime bien faire simple. Un film indépendant, c'est d'abord un film produit
-          en dehors des gros studios hollywoodiens, souvent avec un petit budget, mais avec une vraie liberté
-          de ton pour le réalisateur. C'est surtout indépendant vis-à-vis des tendances des gros de l'industrie
-          car très peu de films distribués sont réellement indépendants, dans ce cas on parle d'auto-production.
-        </p>
-        <p>
-          <strong>Notre règle sur le site :</strong> comme la notion d'indé reste assez floue selon les gens,
-          on s'est fixé un repère simple. Si le budget du film est en dessous de
-          <strong>20 000 000 $</strong>, on le classe en <strong>indépendant</strong>. Au-dessus,
-          on passe dans la catégorie <strong>blockbuster</strong>. Si le budget n'est pas renseigné,
-          on préfère ne pas deviner.
-        </p>
-      </section>
+  <main>
+    <section class="discover-header">
+      <h1>C'est quoi un film indépendant ?</h1>
+      <p>
+        Sur Blockdauteur on fait assez simple : un film indé c'est surtout un film produit hors des gros
+        studios, souvent avec moins de moyens et plus de liberté pour le réal. Après en vrai très peu de
+        films distribués sont 100% indépendants, sinon on est vite sur de l'autoproduction.
+      </p>
+    </section>
 
-      <section>
-        <ul id="comparatif-inde">
-          <li class="film_classement">
-            <span class="film_rang">01</span>
-            <span class="film_titre">Blockbuster : gros studios et budgets XXL (20M $ et +)</span>
-            <span class="film_annee">Indépendant : productions plus modestes (moins de 20M $)</span>
-          </li>
-          <li class="film_classement">
-            <span class="film_rang">02</span>
-            <span class="film_titre">Blockbuster : sortie mondiale et gros budget promo (2x celui du film)</span>
-            <span class="film_annee">Indépendant : circuits de festivals et bouche-à-oreille</span>
-          </li>
-          <li class="film_classement">
-            <span class="film_rang">03</span>
-            <span class="film_titre">Blockbuster : fait pour plaire au plus grand nombre</span>
-            <span class="film_annee">Indépendant : vraie vision avec un auteur derrière</span>
-          </li>
-        </ul>
-      </section>
+    <section class="bloc_regle">
+      <p>
+        <strong>Notre règle :</strong> vu que tout le monde n'a pas la même définition, on se base sur le
+        budget TMDB. En dessous de <strong>20 000 000 $</strong> on met <strong>indépendant</strong>, au
+        dessus <strong>blockbuster</strong>, et si c'est pas renseigné on n'invente pas.
+      </p>
+    </section>
 
-      <section id="bouton_changement_film">
-        <a href="fiche.html" class="bouton">voir une fiche film</a>
-      </section>
-    </main>
+    <section class="comparatif_bloc">
+      <h2>Blockbuster vs Indé</h2>
 
-    <footer class="site-footer">
-      <strong>Romain BON,</strong> <strong>Pierre CASIER,</strong> <strong>jélis IBEHRIN</strong>
-      ce site a été fait via l'API
-      <a href="https://www.themoviedb.org/?language=fr">TMDB</a>
-    </footer>
+      <div class="comparatif_ligne">
+        <div class="comparatif_blocbuster">
+          <p><strong>Blockbuster</strong> — 20M $ et +, gros studios</p>
+        </div>
+        <div class="comparatif_inde">
+          <p><strong>Indépendant</strong> — moins de 20M $, prod plus légère</p>
+        </div>
+      </div>
+
+      <div class="comparatif_ligne">
+        <div class="comparatif_blocbuster">
+          <p>Sortie large, gros budget promo (souvent le double du film)</p>
+        </div>
+        <div class="comparatif_inde">
+          <p>Festivals, bouche-à-oreille, diffusion plus ciblée</p>
+        </div>
+      </div>
+
+      <div class="comparatif_ligne">
+        <div class="comparatif_blocbuster">
+          <p>Format calibré pour toucher le plus de monde</p>
+        </div>
+        <div class="comparatif_inde">
+          <p>Plus risqué, vrai point de vue d'auteur</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="bouton_changement_film">
+      <a href="fiche.html" class="bouton">film aléatoire</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong> Romain BON, </strong> <strong>Pierre CASIER, </strong> <strong>jélis, </strong>
+    ce site a été fait via l'API
+    <a href="https://www.themoviedb.org/?language=fr"> TMDB</a>
+  </footer>
 
 </body>
 </html>
