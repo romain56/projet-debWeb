@@ -5,8 +5,6 @@ const baseApiTmdb = "https://api.themoviedb.org/3";
 const baseImageTmdb = "https://image.tmdb.org/t/p/";
 const baseSiteTmdb = "https://www.themoviedb.org/movie/";
 
-const seuilBudgetInde = 20000000;
-
 function getRequeteTmdb(chemin, parametresPlus = {}) {
     //change langue par fr par défault dans un objet param
     const parametres = new URLSearchParams({ language: "fr-FR", ...parametresPlus });
@@ -36,8 +34,7 @@ function getUrlImage(cheminImage, taille = "w342") {
 function getStatutFilm(budget) {
     if (budget == 0) {
         return "inconnu";
-    }
-    return budget < seuilBudgetInde ? "independant" : "blockbuster";
+    } return budget;
 }
 
 function getFicheFilm(idFilm) {
@@ -46,7 +43,7 @@ function getFicheFilm(idFilm) {
 
     return getRequeteTmdb(`/movie/${idFilm}`, parametresDetails)
         .then(({ id, title, release_date, runtime, genres, overview, poster_path, budget, vote_average, credits }) => {
-            const realisateur = credits.crew.find(personne => personne.job === "Director");
+            const realisateur = credits.crew.find(personne => personne.job == "Director");
             return {
                 id,
                 titre: title,
@@ -65,12 +62,12 @@ function getFicheFilm(idFilm) {
 }
 
 let idMotCleInde = null;
- 
+
 function getIdMotCleInde() {
     if (idMotCleInde) {
         return Promise.resolve(idMotCleInde);
     }
- 
+
     return getRequeteTmdb("/search/keyword", { query: nomMotCleInde })
         .then(({ results }) => {
             // on accepte pas les autres mots clé
@@ -83,6 +80,54 @@ function getIdMotCleInde() {
         });
 }
 
+// tri populaire
+function getPageFilmsInde(page = 1) {
+    return getIdMotCleInde()
+        .then(idMotCle => {
+            const parametresInde = {
+                with_keywords: idMotCle,
+                sort_by: "popularity.desc",
+                page,
+            };
+            return getRequeteTmdb("/discover/movie", parametresInde);
+        })
+        .then(({ results }) => results);
+}
+
+//classement des 10 films inde 
+function getClassInde() {
+    return getPageFilmsInde(1)
+        .then(films => {
+            return films.slice(0, 10).map((film, index) => {
+                return {
+                    rang: index + 1,
+                    id: film.id,
+                    titre: film.title,
+                    annee: film.release_date ? film.release_date.slice(0, 4) : "Date inconnue",
+                    affiche: getUrlImage(film.poster_path),
+                    noteTmdb: film.vote_average,
+                    lienTmdb: `${baseSiteTmdb}${film.id}`,
+                };
+            });
+        });
+}
+
+function getRandomfilmInde() {
+    const pageRandom = Math.floor(Math.random() * nombrePagesMax) + 1;
+
+    return getPageFilmsInde(pageRandom)
+        .then(films => {
+            if (films.length == 0) {
+                throw new Error("Aucun film indépendant trouvé");
+            }
+            const filmRandom = films[Math.floor(Math.random() * films.length)];
+            // envoie l'id pour récupérer la fiche avec getFicheFilm
+            return getFicheFilm(filmRandom.id);
+        });
+}
+
 export {
     getFicheFilm,
+    getClassInde,
+    getRandomfilmInde,
 };
