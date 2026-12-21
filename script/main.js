@@ -15,10 +15,10 @@ function init() {
 function afficher_film(id) {
 
     getFicheFilm(id).then(data => {
-      console.log(data);//affiche la data pour debugger plus facilement.
+      console.log(data);//affiche data pour debugger plus facilement.
       creer_fiche_film(data);
     })
-    .catch(err => { //pour prevenir les erreurs et bug.
+    .catch(err => { //pour erreurs et bug.
       console.error("Erreur API TMDB :", err);
       divFilmContainer.innerHTML = "<p>Impossible de charger le film.</p>";
     });
@@ -28,7 +28,7 @@ function afficher_film(id) {
 /**
  * Injection du film dans le DOM
  * Adapte les noms des propriétés (title, backdrop_path, budget, etc.)
- * selon ce que renvoie exactement ta fonction getRequeteTmbd()
+ * selon ce que renvoie la fonction getRequeteTmbd()
  */
 function creer_fiche_film( { titre, annee, duree, genres, resume, affiche, budget, noteTmdb, realisateur, statut, lienTmdb } = {} ) {
     divFilmContainer.innerHTML = `<img src="${affiche}" alt="Affiche de ${titre}">`;
