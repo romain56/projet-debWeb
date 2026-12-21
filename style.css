@@ -101,29 +101,73 @@ body {
 }
 
 
-/* --- Tableaux (Index & Découvrir) --- */
-.tableau {
-  width: 50%;
-  border-collapse: collapse;
-  background-color: var(--white);
-  border: 2px solid var(--purple-dark);
+/* classement  */
+.classement {
+  max-width: 640px;
+  padding: 0 4%;
 }
 
-.tableau th {
+.classement h2 {
+  margin: 0;
+  padding: 10px 16px;
   background-color: var(--purple-dark);
   color: var(--white);
   font-family: var(--font_display);
+  font-size: 1.1rem;
   letter-spacing: 1px;
   text-transform: uppercase;
-  text-align: left;
-
-  font-size: 1rem;
 }
 
-.tableau td {
-  padding: 2% 2%;
-  border: 1px solid var(--black);
-  vertical-align: top;
+.liste_classement {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.film_classement {
+  display: grid;
+  grid-template-columns: 2.5rem 40px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+}
+
+.film_classement:nth-child(odd) {
+  background-color: var(--white);
+}
+
+.film_classement:nth-child(even) {
+  background-color: var(--lavender-cell);
+}
+
+.film_rang {
+  font-family: var(--font_display);
+  font-size: 1.4rem;
+  color: var(--purple-bright);
+}
+
+.film_affiche {
+  display: block;
+  width: 40px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background-color: var(--purple-dark);
+}
+
+.film_titre {
+  color: var(--purple-dark);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.film_titre:hover,
+.film_titre:focus-visible {
+  text-decoration: underline;
+}
+
+.film_annee {
+  color: var(--purple-dark);
+  font-size: 1rem;
 }
 
 /* fiche.html */

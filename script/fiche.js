@@ -3,15 +3,14 @@ import {
   get_class_inde
 } from './api.js';
 
-let divFilmContainer;
-let divFilmDetails;
-
 function init() {
   divFilmContainer = document.querySelector("#film-container");
   divFilmDetails = document.querySelector("#film-details");
   afficher_film();
 }
 
+let divFilmContainer;
+let divFilmDetails;
 
 function afficher_film() {
 
