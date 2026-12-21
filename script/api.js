@@ -1,0 +1,75 @@
+const cleApi = "a7abb796760315ca027f3cac51d2ee1b";
+const jetonBearer = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhN2FiYjc5Njc2MDMxNWNhMDI3ZjNjYWM1MWQyZWUxYiIsIm5iZiI6MTc5NTc4NzQ4OS44NDgsInN1YiI6IjZiMDk4YWUxZDU5YzYwZjFkMTc1ODhhOCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.Ci1-Sc8-5Zjh_61m5LwpvhtmBJsvGt8srJdHRT7vwU8";   // "Jeton d'accès en lecture à l'API" (v4)
+
+const baseApiTmdb = "https://api.themoviedb.org/3";
+const baseImageTmdb = "https://image.tmdb.org/t/p/";
+const baseSiteTmdb = "https://www.themoviedb.org/movie/";
+
+const seuilBudgetInde = 20000000;
+
+const nombreFilmsClassement = 10;
+const nombrePagesMax = 10;
+const nombreEssaisMax = 3;
+
+
+function getRequeteTmdb(chemin, parametresPlus = {}) {
+    //change langue par fr par défault dans un objet param
+    const parametres = new URLSearchParams({ language: "fr-FR", ...parametresPlus });
+    const options = {};
+
+    if (jetonBearer) {
+        options.headers = { Authorization: "Bearer ${jetonBearer}" };
+    } else {
+        parametres.set("api_key", cleApi);
+    }
+
+    //fetch retourne une promesse
+    return fetch("${baseApiTmdb}${chemin}?${parametres}", options)
+    .then(response => {
+            if (!response.ok) {
+                throw new Error("Erreur TMDB : ${response.status}");
+            }
+            return response.json()
+        });
+}
+
+function getUrlImage(cheminImage, taille = "w342") {
+    return cheminImage ? "${baseImageTmdb}${taille}${cheminImage}" : null;
+}
+
+// su budget charge pas
+function getStatutFilm(budget) {
+    if (budget === 0) {
+        return "inconnu";
+    }
+    return budget < seuilBudgetInde ? "independant" : "blockbuster";
+}
+
+
+function getFicheFilm(idFilm) {
+    //avoir réalisateur
+    const parametresDetails = { append_to_response: "credits" };
+
+    return getRequeteTmdb("/movie/${idFilm}", parametresDetails)
+        .then(({ id, title, release_date, runtime, genres, overview, poster_path, budget, vote_average, credits }) => {
+            const realisateur = credits.crew.find(personne => personne.job === "Director");
+            return {
+                id,
+                titre: title,
+                annee: release_date ? release_date.slice(0, 4) : "Date inconnue",
+                duree: runtime,
+                genres: genres.map(genre => genre.name),
+                resume: overview,
+                affiche: getUrlImage(poster_path),
+                budget,
+                noteTmdb: vote_average,
+                realisateur: realisateur ? realisateur.name : null,
+                statut: getStatutFilm(budget),
+                lienTmdb: "${baseSiteTmdb}${id}",
+            }
+        });
+}
+
+export{
+    getFicheFilm,
+}
